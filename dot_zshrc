@@ -192,6 +192,26 @@ function sync_wsl_interop() {
     fi
 }
 
+# Open a path in Windows File Explorer without adding Windows PATH to WSL.
+# Usage: win_explorer [path]
+# Example: win_explorer .        # Open current directory
+function win_explorer() {
+    sync_wsl_interop
+
+    local target="${1:-.}"
+    local explorer_exe
+    if ! explorer_exe="$(wslpath -u 'C:\Windows\explorer.exe')"; then
+        echo "Error: failed to resolve Windows explorer.exe!" >&2
+        return 1
+    fi
+    if [[ ! -x "$explorer_exe" ]]; then
+        echo "Error: Windows explorer executable '$explorer_exe' not found!" >&2
+        return 1
+    fi
+
+    "$explorer_exe" "$(wslpath -w "$target")"
+}
+
 # Template function for vscode-like editors (Antigravity, Code, Cursor, etc.)
 # Usage:
 #   - Create an alias, e.g.:
