@@ -13,6 +13,7 @@ set main-view-id-display = yes
 set refs-view-date-display = custom
 set main-view-date-display = custom
 set stash-view-date-display = custom
+set diff-options += --date=iso-strict
 
 # colorscheme
 source ~/.config/tig/colorscheme.tigrc

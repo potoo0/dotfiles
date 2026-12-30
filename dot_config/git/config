@@ -11,6 +11,10 @@
     autoSetupRemote = true
 [pull]
     rebase = true
+[log]
+    date = iso-strict
+[blame]
+    date = iso-strict
 [alias]
     lg = log --graph --abbrev-commit --decorate --date=short --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ad)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(auto)%d%C(reset)'
     co = checkout
